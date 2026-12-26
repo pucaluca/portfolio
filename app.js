@@ -77,11 +77,16 @@ const check=()=>{const s=$('#num').value.toUpperCase().replace(/[\s-]/g,'');
  const d=digit(s);if(d===Number(s[10]))say(false,'The last digit is right',`${s} passes this check. The scanner would move on to the next one.`);else say(true,'Wrong last digit',`${s} should end in ${d}. The scanner would ask a person to look.`)};
 $('#f').addEventListener('submit',e=>{e.preventDefault();check()});all('[data-n]').forEach(b=>b.addEventListener('click',()=>{$('#num').value=b.dataset.n;check()}));
 
-// ---- the contact form: it writes an email in the visitor's own email app. Nothing is stored or sent from this page
-$('#reach').addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries([...new FormData(e.target)].map(([k,t])=>[k,t.trim()])),to='xuaankhoi0917@gmail.com';
- if(!v.name||!v.text){$('#sent').textContent='Please fill in your name and what it is about.';return}
- const body=[v.text,'',v.name,v.email,v.phone].filter((l,i)=>l||i===1).join('\r\n'),a=document.createElement('a');a.href=`mailto:${to}?subject=${encodeURIComponent('Portfolio message from '+v.name)}&body=${encodeURIComponent(body)}`;
- document.body.append(a);a.click();a.remove();$('#sent').textContent=`Your email app should open now. Press send there. If nothing opens, write to ${to}.`});
+// ---- the contact form: it writes the email in Gmail, in the visitor's email app, or copies it. Nothing is stored or sent from this page
+const TO='xuaankhoi0917@gmail.com',copy=t=>navigator.clipboard?.writeText(t).then(()=>true,()=>false)??Promise.resolve(false);
+$('#reach').addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries([...new FormData(e.target)].map(([k,t])=>[k,t.trim()])),way=e.submitter?.value||'gmail',say=t=>$('#sent').textContent=t;
+ if(!v.name||!v.text)return say('Please fill in your name and what it is about.');
+ const subject='Portfolio message from '+v.name,body=[v.text,'',v.name,v.email,v.phone].filter((l,i)=>l||i===1).join('\r\n'),q=encodeURIComponent;
+ if(way==='copy')return say(await copy(body)?`Copied. Paste it into an email to ${TO}.`:`Your browser did not allow copying. Please write to ${TO}.`);
+ const a=document.createElement('a');if(way==='gmail'){a.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(TO)}&su=${q(subject)}&body=${q(body)}`;a.target='_blank';a.rel='noopener'}else a.href=`mailto:${TO}?subject=${q(subject)}&body=${q(body)}`;
+ document.body.append(a);a.click();a.remove();say(way==='gmail'?'Gmail opens in a new tab with your message in it. Press Send there.':'Your email app should open now. Press Send there. If nothing happens, use Gmail or copy the message.')});
+// "Email me" also copies the address, for computers without an email app
+$('.find [href^="mailto:"]')?.addEventListener('click',async e=>{const b=e.currentTarget,t=b.textContent;if(await copy(TO)){b.textContent='Address copied';setTimeout(()=>b.textContent=t,2500)}});
 
 // ---- click a picture to enlarge it
 const d=$('#d');all('.shot').forEach(b=>b.addEventListener('click',()=>{const m=$('#di'),i=b.querySelector('img');m.src=i.src;m.alt=i.alt;$('#dt').textContent=b.dataset.t;d.showModal();lenis?.stop()}));

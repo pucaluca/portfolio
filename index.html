@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nguyen Xuan Khoi (Luca Nguyen), an A-level student in Vietnam who builds AI automations for bookings and shipping documents, and wants to study logistics and supply chain.">
+<title>Nguyen Xuan Khoi (Luca Nguyen)</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nguyen Xuan Khoi (Luca Nguyen)">
+<meta property="og:description" content="AI automations that run on my own laptop: a scheduling bot and a shipping document scanner.">
+<meta property="og:url" content="https://pucaluca.github.io/portfolio/">
+<meta property="og:image" content="https://pucaluca.github.io/portfolio/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..900&family=League+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+{const c=document.documentElement.classList;c.add("js");
+// the first screen opens with the ship sailing in (flyover.js). The words wait for it, but never longer than 9 seconds
+if(/^(#home)?$/.test(location.hash)&&!matchMedia("(prefers-reduced-motion:reduce)").matches){c.add("opening");setTimeout(()=>c.remove("opening"),9000)}}
+</script>
+</head>
+<body>
+<div class="probe" aria-hidden="true">A<i></i></div>
+<script>
+// measures how much the phone enlarges text (1 = not at all), now and whenever it changes
+{const p=document.querySelector('.probe'),set=()=>{const text=p.firstChild&&(()=>{const r=document.createRange();r.selectNodeContents(p.firstChild);return r.getBoundingClientRect().width})()/66.7||1,em=p.lastChild.getBoundingClientRect().width/100||1,fit=text>1.03?1/text:1;if(fit===window.fit)return;const first=window.fit===undefined;window.fit=fit;window.fitEm=em>1.03?1/em:1;document.documentElement.style.setProperty('--fit',fit.toFixed(4));document.documentElement.style.setProperty('--ink',(fit/window.fitEm).toFixed(4));if(!first)dispatchEvent(new Event('resize'))};
+set();new ResizeObserver(set).observe(p);addEventListener('load',set)}
+</script>
+<div id="wipe" aria-hidden="true" hidden>
+ <div class="sail"><div class="sea"><div class="tide"></div><div class="label"></div></div><i class="crest"></i><i class="crest back"></i><div class="boat"><img src="boat.webp" width="2028" height="728" alt=""><div class="lights"><i style="--x:55.6%;--y:38%;--s:8%;--c:255 60 48"></i><i style="--x:55.6%;--y:62%;--s:8%;--c:60 255 130"></i><i style="--x:47.8%;--y:50%;--s:7%;--c:232 242 255"></i><i style="--x:95%;--y:50%;--s:10%;--c:232 242 255"></i><i style="--x:55.4%;--y:45%;--s:5%"></i><i style="--x:55.4%;--y:50%;--s:8%"></i><i style="--x:55.4%;--y:55%;--s:5%"></i><i style="--x:61.0%;--y:39.6%;--s:4.2%"></i><i style="--x:61.0%;--y:60.4%;--s:4.2%"></i><i style="--x:65.35%;--y:39.6%;--s:4.2%"></i><i style="--x:65.35%;--y:60.4%;--s:4.2%"></i><i style="--x:69.7%;--y:39.6%;--s:4.2%"></i><i style="--x:69.7%;--y:60.4%;--s:4.2%"></i><i style="--x:74.05%;--y:39.6%;--s:4.2%"></i><i style="--x:74.05%;--y:60.4%;--s:4.2%"></i><i style="--x:78.4%;--y:39.6%;--s:4.2%"></i><i style="--x:78.4%;--y:60.4%;--s:4.2%"></i><i style="--x:82.75%;--y:39.6%;--s:4.2%"></i><i style="--x:82.75%;--y:60.4%;--s:4.2%"></i><i style="--x:87.1%;--y:39.6%;--s:4.2%"></i><i style="--x:87.1%;--y:60.4%;--s:4.2%"></i><i style="--x:91.44999999999999%;--y:39.6%;--s:4.2%"></i><i style="--x:91.44999999999999%;--y:60.4%;--s:4.2%"></i></div></div></div></div>
+<main>
+
+<div class="page" id="page-home">
+<div class="fly">
+ <div class="stage">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <img class="ship" src="ship.webp" width="520" height="2700" alt="A container ship at sea, seen from above">
+  <div class="birds" aria-hidden="true"></div>
+  <div class="mark" aria-hidden="true"><div class="tag"><b>TRLU7712045</b><span>The last digit should be 6</span><span>Needs review. Waiting for a person.</span></div></div>
+  <div class="step ask"><h2><span>How</span> <span>does</span> <span>it</span> <span>work?</span></h2></div>
+  <div class="step"><h2>The AI reads</h2><p>A small model turns a messy document or message into clean fields. That is its only job.</p></div>
+  <div class="step"><h2>Code decides</h2><p>Plain code does the maths and runs every check, so the same input always gets the same answer.</p></div>
+  <div class="step"><h2>A person checks</h2><p>Anything doubtful waits for a person, with the reason written next to it.</p></div>
+  <div class="sheet"><section class="reveal" id="projects" aria-labelledby="pt">
+   <h2 id="pt">My projects</h2>
+   <div class="cards">
+    <a href="#booking"><img class="real" src="flow-booking.webp" width="1605" height="480" alt="The whole Scheduling Bot workflow in n8n, from the chat message to Google Calendar creating, moving or deleting an event"><h3><small>1st project</small>Scheduling Bot</h3><p>Books, moves and cancels appointments from plain chat messages.</p><span class="btn arrow">Open this project</span></a>
+    <a href="#scanner"><img class="real" src="flow-reader.webp" width="1765" height="450" alt="The whole Document Reader workflow in n8n, from the file coming in to the row being saved in one of two sheets"><h3><small>2nd project</small>Document Scanner</h3><p>Reads shipping documents, checks the numbers and asks a person when it isn't sure.</p><span class="btn arrow">Open this project</span></a>
+   </div>
+   <div class="more"><p class="acts"><a class="btn" href="#home">Home</a><a class="btn" href="#about">About me</a><a class="btn" href="#story">My story</a><a class="btn" href="#contact">Contact</a></p><p class="note">© 2026 Nguyen Xuan Khoi (Luca Nguyen)</p></div>
+  </section></div>
+  <div class="plane" aria-hidden="true"><img class="shade" src="plane-shadow.webp" alt=""><img src="plane.webp" width="1800" height="1740" alt=""><div class="lights"><b></b><b></b><i style="--x:39.6%;--y:9.5%;--s:9%;--c:255 60 48"></i><i style="--x:39.6%;--y:90.5%;--s:9%;--c:60 255 130"></i><i style="--x:36.4%;--y:10%;--s:15%;--c:232 242 255" class="blink"></i><i style="--x:36.4%;--y:90%;--s:15%;--c:232 242 255" class="blink"></i><i style="--x:1.2%;--y:51.5%;--s:8%;--c:232 242 255"></i><i style="--x:50%;--y:51.5%;--s:11%;--c:255 60 48" class="blink late"></i><i style="--x:67%;--y:45.5%;--s:13%;--c:232 242 255"></i><i style="--x:67%;--y:57.5%;--s:13%;--c:232 242 255"></i><i style="--x:95%;--y:51.5%;--s:7%"></i></div></div>
+ </div>
+ <div class="words">
+  <header class="first"><h1 aria-label="Luca Nguyen"><span aria-hidden="true">Luca</span><span aria-hidden="true">Nguyen</span></h1>
+   <p class="big">Hi, I'm Nguyen Xuan Khoi. You can call me Luca. I build AI automations that run on my own laptop, with no paid APIs.</p>
+   <p class="acts"><a class="btn arrow" href="#work">My projects</a><a class="btn" href="#about">About me</a><a class="btn" href="#story">My story</a><a class="btn" href="#contact">Contact</a></p>
+   <p class="clockline"><b id="time">--:--:--</b> Vietnam, GMT+7<button type="button" class="btn small" id="sky">See it at night</button></p></header>
+ </div>
+</div>
+</div>
+
+<div class="page" id="page-booking">
+<div class="sky" aria-hidden="true"></div>
+<section class="tiles t-bot pages">
+ <div class="ta talk"><img src="chat-ask.webp" width="280" height="64" alt="Message sent to the bot: Book Emma on Tuesday at 3pm"><img src="chat-answer.webp" width="308" height="34" alt="The bot's answer: Booked: emma on 2026-12-29 at 15:00."><img src="chat-run.webp" width="425" height="333" alt="The steps that ran in n8n, marked in green: Switch, Create an event, Event created output"></div>
+ <div class="tb"><a class="btn line" href="#work">← Back to my projects</a></div>
+ <div class="tc"><span>1st project</span></div>
+ <div class="td"><h3>What it does</h3><p>It books, moves and cancels appointments from plain chat messages. It is a working prototype on a test calendar, not used by a real clinic.</p></div>
+ <div class="te"><div class="days" aria-hidden="true"><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i></div><h2>Scheduling Bot</h2></div>
+ <blockquote class="tf">The AI reads the message.<br>Code works out the date.</blockquote>
+ <div class="tg"><img class="real" src="flow-booking.webp" width="1605" height="480" alt="The whole Scheduling Bot workflow in n8n, from the chat message to Google Calendar creating, moving or deleting an event"></div>
+ <div class="th"><b>18 of 20</b><span>messages right in test round 2</span></div>
+ <div class="ti"><img src="robot.webp" width="1600" height="760" alt=""></div>
+</section>
+<section class="bento joined pages">
+ <div class="box w8 flow" data-build><button class="shot wide" data-t="The booking bot workflow in n8n"><img src="dental-workflow.png" width="1620" height="510" alt="n8n workflow: a chat message goes through a language model, code and switches to Google Calendar steps"></button></div>
+ <div class="box w4 alt" data-build><h3>Why I rebuilt it</h3><p>In version 1 the AI chose its own calendar tools, and it was unreliable. In version 2 it only turns a sentence into four fields. Code works out the date and decides what happens.</p></div>
+ <div class="box w12 white" data-build><div class="pair"><div><h2>Try booking a visit</h2><p class="gap">Type a message the way a patient would. It becomes four fields, then code works out the date and changes the calendar.</p>
+  <form id="ask"><input id="say" aria-label="Message to the booking bot" value="Book Emma on Tuesday at 3pm" maxlength="80" autocomplete="off" spellcheck="false"><button class="btn">Send</button></form>
+  <div class="try"><span>Or try</span><button type="button" class="btn small" data-say="Move Jack to Friday at 9am">Move Jack to Friday at 9am</button><button type="button" class="btn small" data-say="Cancel Lily">Cancel Lily</button></div><dl id="fields"></dl></div>
+  <div><p id="answer" role="status">Send a message and watch the calendar change.</p><table id="week" aria-label="Demo calendar"></table><p class="note">This small demo uses plain code and made-up names. The real bot reads messages with a local AI model.</p></div></div></div>
+ <div class="box w7 r2" data-build><h2>Where the name comes from</h2><img class="fill" src="robot.webp" width="1600" height="760" alt="Drawing of a small robot at a clinic's front desk. A message says Book Emma on Tuesday at 3pm, and the robot holds a calendar page for Tuesday, 3 PM"><div class="low"><p class="big">I started in August 2026. I wanted to build tools that small businesses would actually pay for, so my first idea was a chat assistant for a dental clinic.</p>
+  <p>The first version often got things wrong. Early on it booked dates years in the past, and it told people an appointment was moved when nothing had changed. I rebuilt it from scratch and called the new version Scheduling / Booking v2. That is where the name comes from.</p></div></div>
+ <div class="box w5 alt" data-build><h2>Test results</h2><div class="res low" id="botres"></div></div>
+ <div class="box w5 amber" data-build><h3>What it can't do yet</h3><p class="num">74 seconds</p><p>That is about how long one message takes on my laptop. It also doesn't check for double bookings.</p></div>
+ <div class="box w12 last" data-build><p class="acts"><a class="btn line" href="https://youtu.be/6tEopTdoSe0">Watch the demo</a><a class="btn line" href="https://github.com/pucaluca/Scheduling-AI-Automation-Project">Code on GitHub</a></p><p class="note">Distinction Award, Veritas AI International High School Hackathon 2026.</p><p class="note">August to November 2026. Built with n8n, Ollama (qwen3 4B), JavaScript and Google Calendar. AI tools used: Claude and Ollama.</p></div>
+</section>
+</div>
+
+<div class="page" id="page-scanner">
+<div class="sky" aria-hidden="true"></div>
+<div class="drift" aria-hidden="true"><div><img src="cloud1.webp" alt="" style="--y:3%;--s:19s" class="r"><img src="cloud2.webp" alt="" style="--y:10%;--s:23s"><img src="cloud3.webp" alt="" style="--y:19%;--s:21s" class="r"><img src="cloud1.webp" alt="" style="--y:29%;--s:26s"><img src="cloud2.webp" alt="" style="--y:39%;--s:20s" class="r"><img src="cloud3.webp" alt="" style="--y:50%;--s:24s"><img src="cloud1.webp" alt="" style="--y:60%;--s:22s" class="r"><img src="cloud2.webp" alt="" style="--y:71%;--s:19s"><img src="cloud3.webp" alt="" style="--y:81%;--s:25s" class="r"><img src="cloud1.webp" alt="" style="--y:92%;--s:21s"></div></div>
+<section class="tiles t-scan yard-stack">
+ <div class="ta c-red"><img src="reader.webp" width="1000" height="1400" alt="Drawing of a port crane lowering a bill of lading onto a giant laptop, which shows where the goods come from, where they go and how many packages there are"></div>
+ <div class="tb"><a class="btn line" href="#work">← Back to my projects</a></div>
+ <div class="tc c-green"><span>2nd project</span></div>
+ <div class="td c-white"><h3>The problem</h3><p>Freight staff still copy weights, container numbers and ports into spreadsheets by hand. One typo can hold a shipment at port.</p></div>
+ <div class="te c-red"><h2>Document Scanner</h2></div>
+ <blockquote class="tf c-gold">AI reads. Code decides.<br>A person checks.</blockquote>
+ <div class="tg c-navy"><img class="real" src="flow-reader.webp" width="1765" height="450" alt="The whole Document Reader workflow in n8n, from the file coming in to the row being saved in one of two sheets"></div>
+ <div class="th c-navy"><b>$0</b><span>for paid APIs. It runs on my own laptop</span></div>
+ <div class="ti c-green"><img src="quay.webp" width="2000" height="1250" alt=""><div class="nightfall"></div></div>
+</section>
+<section class="bento joined yard-stack">
+ <div class="box w4 c-navy" data-build><h3>It reads</h3><p class="num">12 fields</p><p>A small local AI model pulls them from a photo, screenshot or PDF. Documents are read on the laptop, with no paid APIs.</p></div>
+ <div class="box w8 r2 paper c-white" data-build><button class="shot wide" data-t="Packing list PL-2026-0102, a made-up test document. The marked weight does not match the bill of lading."><img src="packing-list-weight.png" width="1000" height="574" alt="Made-up packing list. The total gross weight of 21,150 kg is marked because it does not match the bill of lading."><span class="flag" style="left:77.4%;top:72.4%;width:18.6%;height:6%"></span></button></div>
+ <div class="box w4 alt c-green" data-build><h3>It checks</h3><p>Plain code tests dates, weights, ports and container numbers, then compares each packing list with its bill of lading.</p></div>
+ <div class="box w5 amber c-gold" data-build><h3>It asks</h3><p>Clean documents are filed in a Google Sheet. Doubtful ones wait for a person, with the reason written next to them.</p></div>
+ <div class="box w4 alt c-red" data-build><h3>What it can't do yet</h3><p>Poor scans are hard for a small AI model, and questions about many documents at once are less reliable.</p></div>
+ <div class="box w3 c-navy" data-build><h3>Tested on 14 documents</h3><p class="low"><a class="btn arrow" href="#results">See the results</a></p></div>
+ <div class="box w7 c-navy who-did" data-build><h2>What I did</h2><p>I planned the project and drew the diagrams first: where it starts, how it runs, and what each core part and node does.</p><p>I wrote the prompts, set up the local AI models, and worked out what my 8 GB Mac could run.</p></div>
+ <div class="box w5 amber c-gold who-did" data-build><h2>What Claude helped with</h2><p>Debugging the JavaScript and fixing the major bugs. It also suggested where to add upgrades and fixes.</p></div>
+ <div class="box w12 white c-white" id="try" data-build><div class="pair"><div><h2>Try one of the checks</h2><p class="gap">The last digit of a shipping container number is worked out from the other ten characters. My scanner uses this rule to catch misread numbers. Change one digit and see.</p>
+  <form id="f"><input id="num" aria-label="Container number" value="TRLU7712045" maxlength="14" autocomplete="off" spellcheck="false"><button class="btn">Check</button></form>
+  <div class="try"><span>Or try</span><button type="button" class="btn small" data-n="TRLU7712046">TRLU7712046</button><button type="button" class="btn small" data-n="OOLU6620182">OOLU6620182</button><button type="button" class="btn small" data-n="400CARTONS">400CARTONS</button></div></div>
+  <div id="out" class="bad" role="status"><strong>Wrong last digit</strong><span>TRLU7712045 should end in 6. This was a trap in my stress test: version 1 missed it and version 2 caught it.</span></div></div></div>
+ <div class="box w8 watch c-green" data-build><h2>See it working</h2><div class="player" id="demo"><img src="flow-chat.webp" width="1210" height="625" alt=""><button class="btn arrow" type="button">Play the demo (2:12)</button></div></div>
+ <div class="box w4 flow told c-gold" data-build><div><h3>The summary card</h3><p>The chat's answer to a made-up bill of lading. It read the picture in 18 seconds, then asked a person to check it.</p></div><button class="shot wide" data-t="Summary card in the chat"><img src="chat-card.webp" width="733" height="637" alt="Chat answer for bill of lading BL-2026-0120, saved to Needs Review, with route, shipper, container, cargo, dates and what a person should check"></button></div>
+ <div class="box w12 paper told c-navy" data-build><div><h3>The Needs Review tab</h3><p>Doubtful documents wait here, with the reason next to each one. In the last row, the packing list says 20,300 kg but its bill of lading says 19,950 kg, so a person has to look.</p></div><button class="shot wide" data-t="Needs Review tab in Google Sheets. Made-up documents only, some columns hidden."><img src="needs-review.webp" width="1443" height="318" alt="Google Sheet with 13 made-up documents, the reason each one needs review, whether a person approved it, and how it compares with its bill of lading"></button></div>
+ <div class="box w12 flow told c-red" data-build><div><h3>Document Reader</h3><p>It sorts PDFs and images, asks the local AI model to read them, then code checks the answer and files it as Processed or Needs Review.</p></div><button class="shot wide" data-t="Document Reader, in n8n"><img src="flow-reader.webp" width="1765" height="450" alt="n8n workflow: a file is sorted by type, read by a local AI model through Ollama, checked by code, matched with other documents and saved to one of two sheets"></button></div>
+ <div class="box w7 flow told c-green" data-build><div><h3>Shipment Assistance</h3><p>This is the chat. You can send a document and get a summary, approve a flagged document, or ask a question about the sheet.</p></div><button class="shot wide" data-t="Shipment Assistance, in n8n"><img src="flow-chat.webp" width="1210" height="625" alt="n8n workflow: a chat message goes one of four ways: read a new document, approve a document, ask which document is meant, or answer a question with an AI model"></button></div>
+ <div class="box w5 flow told c-navy" data-build><div><h3>Approve Reviewed Docs</h3><p>It runs on a schedule. Documents that a person approved move to Processed, or get marked as blocked.</p></div><button class="shot wide" data-t="Approve Reviewed Docs, in n8n"><img src="flow-approve.webp" width="1570" height="375" alt="n8n workflow: on a schedule, approved rows are picked from the Needs Review sheet and are either saved to Processed and marked as moved, or marked as blocked"></button></div>
+ <div class="box w12 last c-deepsea" data-build><p class="acts"><a class="btn line" href="https://github.com/pucaluca/logistics-document-scanner">Code on GitHub</a><a class="btn line" href="https://devpost.com/software/logistics-document-scanner">Devpost</a></p>
+  <p class="note">November to December 2026. Built with n8n, Ollama (qwen3-vl 2B), JavaScript and Google Sheets. AI tools used: Claude and Ollama. All documents shown here are made up. No real company data is included.</p></div>
+</section>
+</div>
+
+<div class="page" id="page-results">
+<section class="top"><p class="back"><a class="btn line" href="#scanner">← Back to Document Scanner</a></p><h2 class="title">Tested, fixed, tested again</h2><p class="big">I tested the scanner on 14 documents, fixed it and tested it again. Every test document has a written answer key.</p></section>
+<section class="flat"><div class="res" id="res"></div></section>
+</div>
+
+<div class="page" id="page-about">
+<section class="me">
+ <p class="back"><a class="btn line" href="#work">← Back to my projects</a></p>
+ <div class="mast"><h2 class="title">About me.</h2></div>
+ <div class="photo"><img src="luca.webp" width="1023" height="1230" alt="Luca in a black shirt and glasses, looking down at a phone at a table"></div>
+ <div class="who"><p class="lede">I let the AI read, and I let code do the maths.</p>
+ <p>I'm Nguyen Xuan Khoi, an A-level student in Vietnam. I build automations with small AI models that fit on an 8 GB MacBook.</p>
+ <p>Small models make mistakes, so I don't ask them to do everything. I let the model read, let code do the arithmetic, and send anything doubtful to a person.</p>
+ <p>I write an answer key before I trust a result, and I publish the failures next to the passes.</p>
+ <p class="acts"><a class="btn arrow" href="#story">My story</a><a class="btn" href="#contact">Contact</a></p></div>
+</section>
+<section class="why"><h2 data-build>Why logistics</h2><div data-build>
+ <p class="lede">I was into business administration first. Then logistics became my favourite.</p>
+ <p>I like strategy and planning in advance. My favourite part is working out how to cut costs to the extreme and still keep efficiency as high as possible.</p>
+ <p>Building the Document Scanner showed me how much time you can save on a single piece of paper, as long as code checks it and a person looks at the doubtful ones.</p>
+ <p>Next, I want to go deeper into the supply chain and understand more of how it works.</p></div></section>
+<section class="flat wins"><h2 data-build>Wins</h2><ul><li data-build><div><p class="prize">Distinction Award</p><h3>Veritas AI International High School Hackathon 2026</h3><p>For my 1st project, the Scheduling Bot. The organisers reviewed over 1,000 projects from more than 75 countries.</p><a class="btn arrow" href="#booking">Open this project</a></div><button class="shot wide" data-t="Distinction Award, Veritas AI International High School Hackathon 2026"><img src="veritas-certificate.webp" width="1600" height="735" alt="Certificate of achievement from Veritas AI, presented to Nguyen Xuan Khoi: Distinction Award at the Veritas AI International High School Hackathon 2026"></button></li></ul></section>
+<section class="flat"><h2 data-build>My view on my projects</h2><div class="views">
+ <div data-build><h3>1st project: Scheduling Bot</h3><p>This one taught me that a small AI model should not act on its own.</p><p>I also skipped the small practice projects and went straight to a real one. Looking back, that was a mistake. Every problem hit me at once, and I couldn't tell which part was failing. Now I start every idea with a small test.</p><a class="btn arrow" href="#booking">Open this project</a></div>
+ <div data-build><h3>2nd project: Document Scanner</h3><p>I took that lesson to a bigger, messier problem: paperwork. It also fits where I'm heading, because I want to study logistics and supply chain with international business.</p><p>I like that every field on a document is either right or wrong, so I can score the system and not just demo it. It is weakest on real scans, so I want to test more of those next.</p><a class="btn arrow" href="#scanner">Open this project</a></div></div></section>
+<section class="kit"><div class="manifest" data-build><h2>My packing list</h2><p>The tools I use, and what each one is for.</p><table><thead><tr><th>Tool</th><th>What it does for me</th><th>Used in</th></tr></thead><tbody><tr><th scope="row">n8n</th><td>Connects every step, from the message to the result</td><td>Both projects</td></tr><tr><th scope="row">Ollama</th><td>Runs small AI models on my own laptop, for free</td><td>Both projects</td></tr><tr><th scope="row">JavaScript</th><td>Does the exact work: dates, weights and check digits</td><td>Both projects</td></tr><tr><th scope="row">Docker</th><td>Keeps n8n running in its own container</td><td>Both projects</td></tr><tr><th scope="row">Google Calendar</th><td>Holds the test bookings</td><td>Scheduling Bot</td></tr><tr><th scope="row">Google Sheets</th><td>Files the documents and lists the ones to review</td><td>Document Scanner</td></tr></tbody></table></div></section>
+<p class="note foot">© 2026 Nguyen Xuan Khoi (Luca Nguyen)</p>
+</div>
+
+<div class="page" id="page-story">
+<div class="sky story-sky" aria-hidden="true"></div>
+<section class="top"><p class="back"><a class="btn line" href="#work">← Back to my projects</a></p><h2 class="title">My story</h2><p class="big">I went from a chatbot that sometimes pretended to book appointments to a tested system that reads, checks and files shipping documents. One idea carried me the whole way: let the AI read, and let code decide.</p></section>
+<section class="flat route"><div class="lane" aria-hidden="true"><img src="ship.webp" width="520" height="2700" alt=""></div><ol>
+  <li data-build><p class="when">Early August 2026</p><h3>I start</h3><p>It was two or three weeks before the school year. I already knew a lot about using AI, and I wanted to learn automation well enough to build tools that small businesses would actually pay for. I also wanted to take boring tasks off my own hands, and other people's.</p><p>I asked an AI assistant for a learning path. It told me to do a few small practice projects first. I skipped them and went straight to a real one.</p></li>
+  <li data-build><p class="when">August 2026</p><h3>I set my rules</h3><p>Everything runs on my own 8 GB MacBook, for free. No paid APIs until I know the basics, and no customer data leaves the computer.</p><p>My Mac slows down when Docker, Ollama and Chrome are all open, so every workflow has to stay light.</p></li>
+  <li data-build><p class="when">August 2026</p><h3>My first bot gets things wrong</h3><p>It was a chat assistant for a dental clinic. One AI agent could add, move and delete appointments in Google Calendar by itself.</p><p>It booked in the wrong time zone, and on dates years in the past. It said an appointment was moved when nothing had changed. Sometimes it only printed the command instead of running it.</p><p class="learned"><b>What I learned:</b> Skipping the practice projects was a mistake. Every problem hit me at once, and I couldn't tell which part was failing.</p></li>
+  <li data-build><p class="when">Autumn 2026</p><h3>I start again</h3><p>I put that version away and rebuilt it as Scheduling / Booking v2. Now the AI only turns a message into a small form: action, date, time and purpose. Code works out the real date and decides what happens.</p><p>I tested it in two rounds of 20 different messages. It got 14 right, then 18. It also refused a message that tried to trick it into ignoring its rules.</p><p class="learned"><b>What I learned:</b> A small AI model should not act on its own.</p></li>
+  <li data-build><p class="when">Early November</p><h3>I turn to logistics</h3><p>Freight companies still copy weights, container numbers and ports by hand, and one typo can hold a shipment at port. I want to study logistics and supply chain, so I wanted to work on that problem.</p><p>It was also harder. A chat message is one sentence. A shipping document is a photo or a PDF full of tables. This time I began small, with 20 made-up documents and a container number checker.</p></li>
+  <li data-build><p class="when">November 21</p><h3>Hackathon finals</h3><p>I had entered the booking bot in the Veritas AI International High School Hackathon, and I prepared a live demo for the finals.</p><p class="learned"><b>Result:</b> Distinction Award, out of over 1,000 projects from more than 75 countries.</p></li>
+  <li data-build><p class="when">November 26</p><h3>Document Scanner begins</h3><p>The small test worked, so I started the full build with a plan in six phases. You upload a document, the AI reads it, code checks it, and it goes into a Google Sheet.</p></li>
+  <li data-build><p class="when">December 4</p><h3>A person gets the last word</h3><p>I put uploads and questions into one chat and added an approval step. Doubtful documents wait until a person has checked them.</p></li>
+  <li data-build><p class="when">December 6</p><h3>From 50 seconds to 3</h3><p>Asking a question about the sheet took about 50 seconds. I rebuilt it so code picks the right rows first, and the AI is only called once to write the answer. Now it takes about 3 seconds.</p></li>
+  <li data-build><p class="when">December 11</p><h3>The first stress test</h3><p>I made 10 documents with traps in them and wrote an answer key for each one. Only 7 passed. I also tried 4 public samples from the web, and none of them passed.</p></li>
+  <li data-build><p class="when">December 13</p><h3>Fixed and tested again</h3><p>After three fixes, all 10 passed. One of the 4 web samples passed too, and the other three were sent to a person. Nothing crashed.</p><p class="learned"><b>What I learned:</b> Most of the progress came from testing and fixing, not from new features.</p></li>
+  <li data-build><p class="when">December 14</p><h3>Two documents, compared</h3><p>The scanner learned to compare a packing list with its bill of lading. All 3 test matches were right. The question test went from 2 of 5 to 5 of 5.</p></li>
+  <li data-build><p class="when">December 15</p><h3>Full rehearsal</h3><p>I ran the whole demo from start to finish on new documents. All 6 steps were right.</p></li>
+  <li data-build><p class="when">December 19 and 20</p><h3>Two more hackathons</h3><p>I sent the Document Scanner to Arbiter Hacks V1, and to GenHacks the day after, with a write-up and a two-minute demo video.</p></li>
+  <li data-build><p class="when">All the way</p><h3>I always want to get better</h3><p>My want to improve myself is very high. When my first bot kept getting things wrong, I stopped patching it and rebuilt it from the start. When only 7 of 10 documents passed, I fixed the scanner and had all 10 passing two days later.</p><p>I write an answer key before I trust a result, because it shows me exactly where I'm still weak. I do all of this next to my A-levels, and I want each project to be better than the last one.</p></li>
+  <li data-build><p class="when">Next</p><h3>New things I'm planning</h3><p>I'm planning to build a separate scanner just for real documents, because they are much messier than the ones I made up.</p><p>I also want to build brand new processes for logistics. My first pick is a check that compares three papers: the invoice, the packing list and the bill of lading. After that, I'd like to try an alert for late shipments and a way to count warehouse stock from photos.</p></li>
+ </ol></section>
+<section class="flat"><p class="acts"><a class="btn arrow" href="#work">See my projects</a><a class="btn" href="#contact">Contact</a></p></section>
+</div>
+
+<div class="page" id="page-contact">
+<div class="sky" aria-hidden="true"></div>
+<div class="view" aria-hidden="true"><div class="glide"><img src="paper-plane.webp" alt=""></div><div class="glide"><img src="paper-plane.webp" alt=""></div><div class="glide"><img src="paper-plane.webp" alt=""></div><div class="glide"><img src="paper-plane.webp" alt=""></div><div class="glide"><img src="paper-plane.webp" alt=""></div></div>
+<section class="bento">
+ <div class="box w8 lead"><p class="back"><a class="btn line" href="#work">← Back to my projects</a></p><h2 class="title">Contact</h2><p class="big">Do you have a question about a project, or a boring task that a machine could do? Send me a message.</p></div>
+ <div class="box w4 find"><ul><li><div><h3>Email</h3><p>xuaankhoi0917<wbr>@gmail.com</p></div><a class="btn small" href="mailto:xuaankhoi0917@gmail.com">Email me</a></li><li><div><h3>GitHub</h3><p>Code and test results</p></div><a class="btn small" href="https://github.com/pucaluca">Open GitHub</a></li><li><div><h3>Devpost</h3><p>Scanner write-up</p></div><a class="btn small" href="https://devpost.com/software/logistics-document-scanner">Open Devpost</a></li><li><div><h3>YouTube</h3><p>Two-minute scanner demo</p></div><a class="btn small" href="https://youtu.be/OgCCTBU7Q1g">Watch</a></li></ul><p class="where">Based in Vietnam, GMT+7</p></div>
+ <div class="box w12 white reach" data-build><div><h2>Want to contact me?</h2><p class="gap">Leave your details and I'll get back to you myself.</p><p class="note">Pressing the button opens your own email app with everything filled in. You can check it before you send it. This page doesn't save anything.</p></div>
+  <form id="reach"><label>Your name<input name="name" autocomplete="name" maxlength="80" required></label><label>Your email<input name="email" type="email" autocomplete="email" maxlength="120" required></label><label>Your phone number (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label><label class="all">What is it about?<textarea name="text" rows="4" maxlength="1200" required></textarea></label><div class="all acts"><button class="btn arrow">Write the email</button></div><p class="all" id="sent" role="status"></p></form></div>
+</section>
+</div>
+</main>
+<dialog id="d" aria-label="Enlarged picture"><div><span id="dt"></span><button id="dx" class="btn small">Close</button></div><img id="di" alt=""></dialog>
+<script src="lenis.min.js"></script><script src="booking.js"></script><script src="flyover.js"></script>
+<script src="scenes.js"></script><script src="app.js"></script><script src="magnet.js"></script>
+</body>
+</html>
